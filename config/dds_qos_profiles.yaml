@@ -1,0 +1,20 @@
+# Reference QoS choices per shared-topic type. Applied programmatically
+# in the node code (see pose_broadcaster_node.py) -- this file documents
+# the reasoning for each choice.
+
+pose_topics:
+  reliability: best_effort   # a dropped pose sample is fine, next one arrives soon
+  history: keep_last
+  depth: 1
+  rationale: >
+    Pose updates are high-frequency and only the latest value matters --
+    reliable delivery would add latency for no benefit here.
+
+goal_topics:
+  reliability: reliable      # a dropped navigation goal command is NOT fine
+  history: keep_last
+  depth: 5
+  rationale: >
+    Navigation goals are low-frequency, discrete commands -- losing one
+    means the other robot never learns where its peer is headed, so
+    reliable delivery matters more than latency here.

@@ -1,0 +1,13 @@
+# Explicit allow-list of what crosses the per-robot namespace boundary.
+# Everything NOT listed here stays robot-local under /robotN/... and
+# is invisible to the other robot -- this file is the "public API"
+# between robots, kept deliberately small.
+
+shared_topics:
+  - name: pose
+    pattern: "/shared/<robot_name>_pose"
+    qos_profile: pose_topics
+
+  - name: active_goal
+    pattern: "/shared/<robot_name>_goal"
+    qos_profile: goal_topics
